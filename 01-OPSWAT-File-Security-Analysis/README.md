@@ -1,84 +1,86 @@
-# OPSWAT Central Management: Endpoint Security, Patch Management & Vulnerability Assessment
+<div align="center">
+
+![OPSWAT Cybersecurity Project Banner](assets/opswat-cybersecurity-banner.png)
+
+# OPSWAT Central Management
+## Endpoint Security, Patch Management & Vulnerability Assessment Lab
+
+**A practical exploration of centralized endpoint security monitoring and security posture assessment.**
+
+</div>
+
+---
 
 ## 1. Project Overview
 
-This project explores endpoint security administration and vulnerability management using **OPSWAT Central Management**, a centralized security management platform designed to provide visibility into endpoint protection, device compliance, application security, patch management, and malware detection.
+This project documents an assessment of **OPSWAT Central Management**, focusing on how a centralized platform can provide visibility into endpoint security policies, device compliance, operating-system patch status, third-party application vulnerabilities, and malware detection.
 
-The exercise focused on examining endpoint security policies, assessing device compliance, identifying missing operating system and third-party application patches, and reviewing malware detection capabilities.
+The exercise involved navigating the platform dashboards, reviewing the security information presented, and interpreting the findings from an endpoint-security perspective.
 
-The objective was to understand how organizations can centrally monitor endpoint security posture, identify potential security weaknesses, and maintain a more secure IT environment.
+The main objective was to understand how security teams can monitor endpoint posture, identify potential weaknesses, and prioritize areas that may require further investigation or remediation.
 
-## 2. Tools and Technologies
+> **Scope note:** This repository documents dashboard and policy review based on the evidence captured during the exercise. It does not claim that vulnerabilities were remediated, patches deployed, or policies successfully enforced.
 
-- **OPSWAT Central Management:** Centralized endpoint security and policy management.
-- **Endpoint Security:** Monitoring endpoint protection and security compliance.
-- **Patch Management:** Identifying missing operating system and application updates.
-- **Vulnerability Management:** Reviewing application vulnerabilities and known CVEs.
-- **Deep Compliance:** Monitoring security requirements across managed devices.
-- **Advanced Malware Detection:** Reviewing malware threat analysis and detection status.
+## 2. Platform and Areas Reviewed
 
-## 3. Project Scope and Activities
-
-### A. Endpoint Security Policy Management
-
-The Endpoint Security policy section was examined to understand how security requirements can be centrally monitored and enforced across managed endpoints.
-
-The Adobe Reader control policy provided visibility into several security categories:
-
-| Security Control | Purpose |
+| Area | What was examined |
 |---|---|
-| Anti-Malware | Ensures endpoint anti-malware protection is configured. |
-| Encryption | Verifies device encryption and approved encryption applications. |
-| User Authentication | Monitors authentication requirements before granting access. |
-| Antiphishing | Helps prevent phishing links and fraudulent attacks. |
-| Data Loss Prevention | Monitors data protection applications and controls. |
-| Backup | Monitors backup activity and applications. |
-| Firewall | Checks whether endpoint firewalls are enabled. |
-| Hard Drive | Tracks available hard drive storage. |
-| Operating System | Monitors OS versions and reboot schedules. |
+| Endpoint Security Policies | Security controls and policy status, including the Adobe Reader control policy |
+| Patch Management | Operating-system patch inventory, severity, approval status, and deployment-related information |
+| Third-Party Applications | Application vulnerability counts, known CVEs, and pending updates |
+| Device Compliance | Overall compliance status and individual security-control indicators |
+| Advanced Malware Detection | Availability of threat-analysis features and displayed threat summaries |
 
-**Observation:**
+**Platform:** OPSWAT Central Management  
+**Project focus:** Endpoint Security · Vulnerability Management · Patch Management · Compliance Monitoring
 
-The policy dashboard displayed warning indicators across Anti-Malware, Encryption, and User Authentication. Critical alerts were displayed as zero in these categories.
+## 3. Assessment Activities and Observations
 
-The Data Loss Prevention control was shown as inactive, highlighting an area that may require further policy review.
+### A. Endpoint Security Policy Review
 
-This demonstrated how centralized security policies can help administrators identify configuration gaps and monitor endpoint protection requirements.
+The Endpoint Security policy area was reviewed using the **Adobe Reader control policy**. The policy page displayed several security-control categories:
 
-### B. Operating System Patch Management
+- Anti-Malware
+- Encryption
+- User Authentication
+- Antiphishing
+- Data Loss Prevention (DLP)
+- Backup
+- Firewall
+- Hard Drive
+- Operating System
 
-The Operating System Patch Management dashboard was examined to understand how missing patches, approval status, severity, and deployment requirements are monitored.
+The page displayed warning indicators for some controls, while the DLP control was shown as inactive. These indicators are useful starting points for an administrator reviewing whether endpoint security requirements are configured and monitored.
 
-**Dashboard observations:**
+**Why it matters:** Centralized policy visibility helps security teams identify controls that may need attention. An inactive control should be reviewed against the organization's requirements before conclusions are made about its risk.
 
-- 12 total missing operating system patches.
-- 12 patches pending approval.
-- 0 missing security-critical patches.
-- Important patches included updates awaiting approval.
-- Several patches were categorized with unknown severity.
+![Endpoint Security Policy – Adobe Reader](screenshots/01-endpoint-security-policy.webp)
 
-The patch inventory included examples such as:
+### B. Operating-System Patch Management
 
-- Microsoft Defender Antivirus definition updates.
-- Windows Malicious Software Removal Tool updates.
-- Realtek network driver updates.
-- Intel system and chipset-related drivers.
-- MediaTek driver updates.
-- HP firmware updates.
+The Patch Management area was reviewed to understand how available operating-system patches are presented for approval and deployment.
 
-**Security significance:**
+**Observed dashboard figures:**
 
-Unpatched operating systems and outdated drivers can expose endpoints to known vulnerabilities, compatibility issues, and potential security weaknesses.
+| Metric | Dashboard observation |
+|---|---:|
+| Total missing OS patches | 12 |
+| Pending approval patches | 12 |
+| Missing security-critical patches | 0 |
 
-A structured patch management process helps organizations identify available updates, assess their importance, approve appropriate patches, and coordinate deployment.
+The patch inventory included entries associated with Microsoft Defender security intelligence/definition updates, the Windows Malicious Software Removal Tool, and hardware-related drivers or firmware from vendors such as Realtek, Intel, MediaTek, and HP.
 
-### C. Third-Party Application Vulnerability Management
+Some entries displayed unknown severity classifications. This is a reason to investigate the patch details and applicability rather than assume that an unknown classification means the update is harmless.
 
-The Third Party Applications dashboard was reviewed to assess application vulnerability exposure and pending software updates.
+**Why it matters:** Patch management reduces exposure to known software weaknesses. A practical workflow includes identifying missing updates, reviewing severity and compatibility, obtaining the required approval, and verifying deployment.
 
-**Dashboard observations:**
+![Operating System Patch Inventory](screenshots/02-operating-system-patches.webp)
 
-| Metric | Observed Result |
+### C. Third-Party Application Vulnerability Overview
+
+The Third Party Applications dashboard showed the following summary:
+
+| Metric | Dashboard observation |
 |---|---:|
 | Applications with critical vulnerabilities | 4 |
 | Applications affected by known CVEs | 11 |
@@ -86,154 +88,144 @@ The Third Party Applications dashboard was reviewed to assess application vulner
 | Updates pending approval | 30 |
 | Devices with third-party vulnerabilities | 1 |
 
-The vulnerability-age distribution also indicated that some critical and high-severity application vulnerabilities had remained in the environment for extended periods.
+The severity chart displayed **4 critical**, **7 high**, **0 medium**, **0 low**, and **19 none** in its patch-severity breakdown.
 
-The severity overview showed:
+The dashboard also showed older vulnerability-age entries. This illustrates why the age of a finding, its severity, the affected software, and the availability of a fix should all be considered when prioritizing remediation.
 
-- 4 critical patches.
-- 7 high-severity patches.
-- 0 medium-severity patches.
-- 0 low-severity patches.
-- 19 patches classified as none.
+**Why it matters:** Third-party software contributes to an organization's attack surface. Tracking known CVEs and available updates helps teams identify potentially exposed applications and decide which findings require urgent attention.
 
-**Security significance:**
+![Third-Party Application Vulnerability Overview](screenshots/03-third-party-application-overview.webp)
 
-Third-party applications are an important part of an organization's attack surface.
+### D. Operating-System Patch Risk Overview
 
-Outdated applications may contain publicly documented vulnerabilities identified through Common Vulnerabilities and Exposures (CVE).
+The Operating System overview presented a patch-risk summary and grouped missing patches by severity and release age.
 
-Monitoring application versions, vulnerability severity, and update status helps security administrators prioritize remediation and reduce exposure to known software weaknesses.
+**Observed dashboard figures:**
 
-### D. Operating System Vulnerability Exposure
-
-The Operating System overview provided additional insight into missing patches and their distribution by severity and release date.
-
-**Dashboard observations:**
-
-- 12 missing operating system patches.
-- 12 patches awaiting approval.
+- 12 total missing patches.
+- 12 patches pending approval.
 - 0 missing security-critical patches.
-- Important patches were distributed across the 7–15-day and 16–29-day categories.
-- Several patches had unknown severity classifications.
+- The age/severity matrix included important patches in the 16–29-day and 7–15-day ranges.
+- Some patches were classified with unknown severity, including older entries.
 
-**Security significance:**
+**Why it matters:** Patch age and severity provide useful context for remediation planning. Administrators should validate unknown-severity items, determine whether each update applies to the endpoint, and follow the organization's change-approval process.
 
-Patch age and severity are useful indicators when prioritizing remediation.
-
-Security administrators should investigate unknown-severity patches rather than automatically treating them as harmless. They should also review patch compatibility, approval requirements, and deployment status.
+![Operating System Patch Risk Overview](screenshots/04-operating-system-patch-overview.webp)
 
 ### E. Device Compliance Assessment
 
-The Device Compliance dashboard was examined to understand how endpoint security posture is measured across managed devices.
+The Device Compliance dashboard displayed a total of **2 devices**.
 
-**Compliance overview:**
-
-| Compliance Status | Devices | Percentage |
+| Compliance status | Devices | Percentage |
 |---|---:|---:|
 | Compliant | 1 | 50% |
 | Non-compliant | 1 | 50% |
-| Grace Period | 0 | 0% |
+| Grace period | 0 | 0% |
 | Exempted | 0 | 0% |
 
-The dashboard identified:
+The dashboard's device-type summary identified one laptop among the displayed non-compliant devices. The operating-system summary identified one Windows device in the non-compliant view.
 
-- 2 managed devices.
-- 1 non-compliant endpoint.
-- 1 compliant endpoint.
-- 1 non-compliant laptop.
-- Windows as the operating system associated with the displayed non-compliant endpoint.
+The individual control panels showed:
 
-The individual security control assessment showed:
+- **Anti-Malware:** No issues displayed.
+- **Encryption:** One warning displayed.
+- **User Authentication:** No issues displayed.
+- **Antiphishing:** A prompt recommended enabling the policy check.
 
-- Anti-Malware: No issues reported.
-- Encryption: 1 warning.
-- User Authentication: No issues reported.
-- Antiphishing: A policy check was recommended to enable compliance monitoring.
+**Why it matters:** Compliance monitoring helps administrators identify endpoints that may not meet the organization's security baseline. A non-compliant result should be investigated to determine the specific control failure and the appropriate corrective action.
 
-**Security significance:**
+![Device Compliance Dashboard](screenshots/05-device-compliance.webp)
 
-Device compliance monitoring allows organizations to determine whether endpoints meet established security requirements.
+### F. Advanced Malware Detection Review
 
-A non-compliant device may represent a potential security weakness and should be investigated before it is permitted to access sensitive organizational resources.
+The Advanced Malware Detection dashboard was reviewed to understand the threat-analysis information available in the platform.
 
-Encryption, authentication, anti-malware protection, and antiphishing controls are important components of endpoint security.
+**Observed dashboard information:**
 
-### F. Advanced Malware Detection
+- Active Threat Analysis displayed an **Enable Now** prompt.
+- The repeated-threat summary reported that no devices with repeated threats were found.
+- The displayed device trend showed 2 total devices and 0 infected devices for the dates visible in the chart.
 
-The Advanced Malware Detection dashboard was examined to understand how the platform presents active and repeated threat analysis.
+**Important interpretation:** The dashboard showed that Active Threat Analysis was not enabled in the captured view. Therefore, the absence of displayed infections should not be interpreted as proof that every endpoint was malware-free.
 
-**Dashboard observations:**
+**Why it matters:** Malware monitoring can help security teams identify suspicious activity and investigate potentially compromised endpoints. Detection coverage and feature configuration should be verified before relying on a dashboard's threat status.
 
-- Active Threat Analysis was not enabled and displayed an Enable Now prompt.
-- Repeated Threat Analysis reported no devices with repeated threats.
-- The repeated-threat summary indicated no repeated threats found.
-- The displayed device trend showed 2 total devices and 0 infected devices.
+![Advanced Malware Detection Dashboard](screenshots/06-advanced-malware-detection.webp)
 
-**Security significance:**
+## 4. Consolidated Findings
 
-Advanced malware detection provides organizations with visibility into potential malicious activity across managed endpoints.
+The following table summarizes the main observations from the captured dashboards.
 
-Monitoring active threats, repeated detections, and infection trends can help security teams identify suspicious patterns and investigate potentially compromised devices.
+| Finding | Potential security significance | Suggested follow-up |
+|---|---|---|
+| 12 missing OS patches | Systems may be missing relevant fixes or updates | Review applicability, severity, approval, and deployment status |
+| 4 applications with critical vulnerabilities | Potentially significant third-party software exposure | Identify affected applications and prioritize validated fixes |
+| 11 applications affected by known CVEs | Known vulnerability exposure requires investigation | Map CVEs to affected versions and assess risk |
+| 30 application updates pending approval | Updates may remain outstanding until approved | Review update details and follow the change-control process |
+| 1 of 2 devices non-compliant | One endpoint may not meet the defined security baseline | Inspect the specific failed compliance checks |
+| Encryption warning displayed | Encryption configuration may need verification | Confirm the device's encryption state and policy requirements |
+| DLP control shown as inactive | Data-loss-prevention monitoring may not be active under this policy | Confirm whether DLP is required and review its configuration |
+| Active Threat Analysis showed Enable Now | The feature was not enabled in the captured view | Confirm licensing, configuration, and monitoring requirements |
 
-An important distinction is that the absence of reported infections does not independently establish that all endpoints are free from malware, particularly where a detection feature has not been enabled.
+These are observations from the captured environment, not proof of a successful remediation or a confirmed security incident.
 
-## 4. Key Findings and Security Implications
+## 5. Key Cybersecurity Concepts Practiced
 
-The exercise highlighted several important areas of endpoint security management.
+- Endpoint security policy review
+- Security posture and device compliance assessment
+- Vulnerability management
+- Common Vulnerabilities and Exposures (CVE)
+- Operating-system and third-party application patch management
+- Patch severity and remediation prioritization
+- Encryption and authentication controls
+- Data Loss Prevention (DLP)
+- Malware detection and threat monitoring
+- Security findings interpretation and documentation
 
-| Finding | Security Implication |
-|---|---|
-| 50% device non-compliance | Requires investigation and remediation of the affected endpoint. |
-| 12 missing OS patches | Indicates outstanding operating system update requirements. |
-| 4 applications with critical vulnerabilities | Requires prioritization and vulnerability remediation. |
-| 11 applications affected by known CVEs | Highlights third-party software exposure. |
-| 30 application updates pending approval | Indicates an outstanding patch approval workload. |
-| Encryption warning | Requires verification of device encryption configuration. |
-| DLP policy inactive | Indicates an area requiring further data protection policy review. |
-| Advanced malware detection not enabled | Limits the threat-analysis visibility demonstrated by the dashboard. |
+## 6. Learning Outcomes
 
-## 5. Cybersecurity Concepts Demonstrated
+Through this exercise, I developed a clearer understanding of how centralized endpoint-management platforms help security teams:
 
-This exercise reinforced practical understanding of:
+1. Monitor endpoint security controls from a central console.
+2. Review compliance status across managed devices.
+3. Identify missing operating-system and application updates.
+4. Interpret vulnerability counts and known-CVE exposure.
+5. Use severity and age information to support remediation prioritization.
+6. Recognize the importance of validating detection coverage before interpreting threat dashboards.
 
-1. Endpoint Detection and Protection.
-2. Endpoint Security Policy Management.
-3. Vulnerability Assessment.
-4. Common Vulnerabilities and Exposures (CVE).
-5. Operating System Patch Management.
-6. Third-Party Application Security.
-7. Device Compliance Monitoring.
-8. Data Loss Prevention (DLP).
-9. Full-Disk Encryption and Endpoint Protection.
-10. Malware Threat Monitoring.
-11. Security Posture Assessment.
-12. Risk Identification and Remediation Prioritization.
+## 7. Conclusion
 
-## 6. Conclusion
+Endpoint security is not limited to installing antivirus software. It also involves maintaining visibility into device configuration, monitoring compliance, managing vulnerabilities, reviewing patch status, and ensuring that security controls are appropriately configured.
 
-This project provided practical exposure to centralized endpoint security monitoring and vulnerability management through OPSWAT Central Management.
+This OPSWAT Central Management exercise provided practical exposure to these areas and strengthened my understanding of how endpoint security monitoring supports organizational risk reduction.
 
-By examining security policies, device compliance reports, patch management dashboards, third-party application vulnerabilities, and malware detection metrics, I gained a better understanding of how organizations maintain visibility over endpoint security posture.
+## 8. Repository Structure
 
-One major takeaway was that endpoint security involves more than installing antivirus software. It requires continuous monitoring, vulnerability identification, patch prioritization, policy enforcement, and regular compliance assessment.
+```text
+OPSWAT-Endpoint-Security-Lab/
+├── README.md
+├── assets/
+│   └── opswat-cybersecurity-banner.png
+└── screenshots/
+    ├── 01-endpoint-security-policy.webp
+    ├── 02-operating-system-patches.webp
+    ├── 03-third-party-application-overview.webp
+    ├── 04-operating-system-patch-overview.webp
+    ├── 05-device-compliance.webp
+    └── 06-advanced-malware-detection.webp
+```
 
-The exercise strengthened my understanding of the relationship between endpoint protection, vulnerability management, and organizational risk reduction.
+## 9. Evidence
 
-## 7. Evidence and Screenshots
-
-The following screenshots document the different areas examined during this exercise:
-
-- `Control Policy Adobe Reader.webp` – Endpoint security policy configuration and compliance controls.
-- `Patches.webp` – Operating system patch inventory and approval status.
-- `Overview of Third Party App.webp` – Third-party application vulnerability and patch overview.
-- `Overview of OS.webp` – Operating system patch risk summary.
-- `Device Compliance.webp` – Endpoint compliance status and security control findings.
-- `Advance Malware Detection.webp` – Advanced malware detection and threat analysis dashboard.
+All six screenshots included in this repository are provided as visual evidence of the dashboard areas reviewed during the exercise. The figures and observations in this README are based on those captured screens.
 
 ---
 
-**Project Category:** Cybersecurity | Endpoint Security | Vulnerability Management
+<div align="center">
 
+**Project Area:** Cybersecurity | Endpoint Security | Vulnerability Management  
 **Platform:** OPSWAT Central Management
 
-**Focus:** Security Monitoring, Patch Management, Device Compliance and Vulnerability Assessment
+*Continuous visibility. Informed prioritization. Stronger endpoint security.*
+
+</div>
