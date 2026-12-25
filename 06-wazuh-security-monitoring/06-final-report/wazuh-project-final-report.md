@@ -123,4 +123,4 @@ The completed exercises contribute practical evidence of foundational SOC Analys
 
 ## 8. Project Repository
 
-GitHub: https://github.com/KTrinity-Neo/wazuh-security-monitoring
+GitHub: https://github.com/KTrinity-Neo/soc-analyst-labs/tree/main/06-wazuh-security-monitoring
