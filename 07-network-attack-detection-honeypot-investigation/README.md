@@ -72,7 +72,11 @@ Files and evidence will be added as each stage is completed. Do not commit passw
 
 ## Safety and Scope
 
-All scanning will be performed only against the user's own honeypot VM inside an isolated lab network. Do not scan public systems or third-party networks. Keep the lab isolated and do not expose Cowrie to the public internet for this assignment.
+This investigation is limited to an authorised, controlled lab environment. All scanning, connection attempts, and traffic-generation activities must target only the designated Cowrie honeypot within the isolated virtual network.
+
+Scanning public IP addresses, third-party systems, or networks without explicit authorisation is outside the scope of this project. The honeypot should remain isolated from the public internet unless a separate, formally approved deployment plan establishes the necessary safeguards.
+
+Published evidence must be reviewed before release. Remove or redact credentials, access tokens, private keys, and sensitive network or host information. Findings should be based on collected evidence, with assumptions and limitations clearly identified.
 
 ## Skills Practised
 
