@@ -59,7 +59,6 @@ The final operating system versions, IP addresses, Cowrie configuration, and too
     └── incident-report.md
 ```
 
-Files and evidence will be added as each stage is completed. Do not commit passwords, private keys, public IPs that expose the lab, or other sensitive information.
 
 ## Deliverables
 
@@ -76,7 +75,7 @@ This investigation is limited to an authorised, controlled lab environment. All 
 
 Scanning public IP addresses, third-party systems, or networks without explicit authorisation is outside the scope of this project. The honeypot should remain isolated from the public internet unless a separate, formally approved deployment plan establishes the necessary safeguards.
 
-Published evidence must be reviewed before release. Remove or redact credentials, access tokens, private keys, and sensitive network or host information. Findings should be based on collected evidence, with assumptions and limitations clearly identified.
+Published evidence must be reviewed before release. Remove or redact credentials, access tokens, private keys, and sensitive network or host information. Findings will be based on collected evidence, with assumptions and limitations clearly identified.
 
 ## Skills Practised
 
