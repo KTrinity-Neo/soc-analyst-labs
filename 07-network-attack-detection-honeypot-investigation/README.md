@@ -27,7 +27,7 @@ The objective is to build a small, isolated lab, generate controlled test traffi
 | Honeypot | Cowrie |
 | Network scanner | Nmap |
 | Packet analysis | Wireshark |
-| Virtualisation | Oracle VirtualBox |
+| Virtualisation | VMware Workstation |
 | Network mode | Host-only or Internal Network, isolated from the public internet |
 
 The final operating system versions, IP addresses, Cowrie configuration, and tool versions will be recorded after setup.
